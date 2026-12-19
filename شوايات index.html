@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شيشكاب | Shishkab — مشويات وسيخ في الملقا، الرياض</title>
+
+  <!-- Fonts: Cairo & Tajawal for Arabic, Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slateDeep: '#0F172A',
+            darkCanvas: '#0B1120',
+            emeraldAccent: '#10B981',
+            emeraldDeep: '#059669'
+          },
+          fontFamily: {
+            ar: ['Cairo', 'Tajawal', 'sans-serif'],
+            en: ['Inter', 'Cairo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Typography & horizontal overflow guard */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    /* Smooth collapsible FAQ */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+
+    .faq-item.is-open .faq-body {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-body-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-[#10B981] selection:text-slate-950">
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+
+        <!-- Brand Logo & Title -->
+        <a href="#hero" class="flex items-center gap-2.5 shrink-0 focus:outline-none group">
+          <div class="w-10 h-10 rounded-xl bg-[#0F172A] dark:bg-[#10B981] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 text-[#10B981] dark:text-[#0F172A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20 20 4" />
+              <rect x="6.5" y="13.5" width="4" height="4" rx="1" transform="rotate(-45 8.5 15.5)" />
+              <rect x="11.5" y="8.5" width="4" height="4" rx="1" transform="rotate(-45 13.5 10.5)" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-xl font-extrabold text-[#0F172A] dark:text-white" data-i18n="brandName">شيشكاب</span>
+            <span class="block text-[11px] font-bold text-[#059669] dark:text-[#10B981]" data-i18n="brandLocation">الملقا • الرياض</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700 dark:text-slate-200" aria-label="Primary Navigation">
+          <a href="#menu" class="hover:text-[#059669] dark:hover:text-[#10B981] transition-colors py-2" data-i18n="navMenu">المنيو</a>
+          <a href="#about-faq" class="hover:text-[#059669] dark:hover:text-[#10B981] transition-colors py-2" data-i18n="navAboutFaq">نبذة والأسئلة</a>
+          <a href="#order-form" class="hover:text-[#059669] dark:hover:text-[#10B981] transition-colors py-2" data-i18n="navOrder">طلب واستفسار</a>
+          <a href="#footer" class="hover:text-[#059669] dark:hover:text-[#10B981] transition-colors py-2" data-i18n="navFooter">الموقع والتواصل</a>
+        </nav>
+
+        <!-- Utility Controls: Theme, Language, Cart, Primary CTA -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+
+          <!-- Theme Toggle (White / Black) -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            onclick="toggleTheme()"
+            class="px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-slate-800 dark:text-slate-100 hover:border-[#10B981] transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+            aria-label="تبديل اللون بين الأبيض والأسود"
+          >
+            <svg class="w-4 h-4 text-amber-400 hidden dark:block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="w-4 h-4 text-[#0F172A] block dark:hidden shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span id="themeLabel" class="hidden sm:inline">أسود</span>
+          </button>
+
+          <!-- Language Toggle (Arabic / English) -->
+          <button
+            id="langToggleBtn"
+            type="button"
+            onclick="toggleLanguage()"
+            class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-slate-800 dark:text-slate-100 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#10B981] transition-colors focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+            aria-label="تبديل اللغة بين العربية والإنجليزية"
+          >
+            <span id="langLabel">EN</span>
+          </button>
+
+          <!-- Cart Button with Live Badge -->
+          <button
+            id="cartTriggerBtn"
+            type="button"
+            onclick="openCartDrawer()"
+            class="relative p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0F172A] dark:text-white hover:border-[#10B981] transition-colors focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+            aria-label="فتح سلة المشتريات"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+            </svg>
+            <span
+              id="navCartBadge"
+              class="absolute -top-1.5 -end-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#10B981] text-slate-950 text-[11px] font-extrabold flex items-center justify-center shadow"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Primary CTA Button -->
+          <a
+            href="#menu"
+            class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-slate-950 hover:text-white font-extrabold text-xs sm:text-sm transition-colors shadow-sm"
+            data-i18n="navCta"
+          >
+            اطلب الآن
+          </a>
+
+          <!-- Mobile Drawer Toggle -->
+          <button
+            id="mobileNavBtn"
+            type="button"
+            onclick="toggleMobileNav()"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+            aria-label="القائمة الرئيسية"
+            aria-expanded="false"
+          >
+            <svg id="mobileNavOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <svg id="mobileNavClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobileNavPanel" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-4 py-4 space-y-2">
+      <a href="#menu" onclick="closeMobileNav()" class="block px-3 py-2.5 rounded-xl text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="navMenu">المنيو</a>
+      <a href="#about-faq" onclick="closeMobileNav()" class="block px-3 py-2.5 rounded-xl text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="navAboutFaq">نبذة والأسئلة</a>
+      <a href="#order-form" onclick="closeMobileNav()" class="block px-3 py-2.5 rounded-xl text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="navOrder">طلب واستفسار</a>
+      <a href="#footer" onclick="closeMobileNav()" class="block px-3 py-2.5 rounded-xl text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="navFooter">الموقع والتواصل</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="hero" class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 bg-gradient-to-b from-slate-100/80 via-[#F8FAFC] to-[#F8FAFC] dark:from-[#0F172A] dark:via-[#0B1120] dark:to-[#0B1120]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Hero Value Proposition & CTAs -->
+        <div class="lg:col-span-7 space-y-5 text-start">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[#059669] dark:text-[#10B981] text-xs sm:text-sm font-extrabold" data-i18n="heroBadge">
+            ★ 4.1 / 5 • شيشكاب — حي الملقا، الرياض
+          </span>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.2]">
+            <span data-i18n="heroTitle1">أسياخ ومشويات متقنة</span>
+            <span class="block text-[#059669] dark:text-[#10B981] mt-1" data-i18n="heroTitle2">وأطباق طازجة في قلب الملقا</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+            نُحضّر في شيشكاب مشويات السيخ والصحون المشكلة والشاورما والمقبلات والحلويات الطازجة يومياً من ١:٠٠ ظهراً حتى ٣:٠٠ صباحاً لتناسب جلسات الرياض وطلعاتها.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#menu"
+              class="px-6 py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-[#10B981] dark:hover:bg-[#059669] text-white dark:text-slate-950 dark:hover:text-white font-extrabold text-sm sm:text-base shadow-sm transition-colors"
+              data-i18n="heroBrowseBtn"
+            >
+              تصفح المنيو
+            </a>
+
+            <button
+              type="button"
+              onclick="openDirectWhatsApp()"
+              class="px-5 py-3.5 rounded-xl border-2 border-[#10B981] text-[#059669] dark:text-[#10B981] hover:bg-[#10B981] hover:text-slate-950 font-extrabold text-sm sm:text-base transition-colors flex items-center gap-2"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span data-i18n="whatsappBtn">تواصل عبر واتساب</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Real Food Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-slate-900">
+              <img
+                id="heroFoodImage"
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80"
+                alt="مشويات مشكلة من مطعم شيشكاب في الرياض"
+                class="w-full h-full object-cover"
+                onerror="handleImageError(this, 'mixed-grill')"
+              />
+            </div>
+            <div class="p-5 flex items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-extrabold text-[#059669] dark:text-[#10B981]" data-i18n="heroSpotlightLabel">طبق مميز</span>
+                <h2 class="text-lg font-extrabold text-[#0F172A] dark:text-white" data-i18n="heroSpotlightTitle">مشويات مشكلة</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">75.00 <span data-i18n="currency">ر.س</span></p>
+              </div>
+              <button
+                type="button"
+                onclick="addItemToCart('mixed-grill')"
+                class="px-4 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-slate-950 hover:text-white font-extrabold text-xs sm:text-sm transition-colors shrink-0"
+                data-i18n="addToCart"
+              >
+                أضف للسلة
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INTERACTIVE MENU SECTION (6 ITEMS) ==================== -->
+  <section id="menu" class="py-14 sm:py-20 bg-white dark:bg-[#0F172A]/60 border-t border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Heading & Filter Controls -->
+      <div class="flex flex-col gap-6 mb-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#059669] dark:text-[#10B981]" data-i18n="menuEyebrow">قائمة شيشكاب</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white" data-i18n="menuTitle">أطباقنا الطازجة</h2>
+          </div>
+
+          <!-- Search Input + Clear Button -->
+          <div class="flex items-center gap-2 w-full md:w-80">
+            <input
+              id="menuSearchInput"
+              type="search"
+              oninput="handleSearchChange(this.value)"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#0B1120] text-sm text-[#0F172A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="ابحث عن صنف..."
+            />
+            <button
+              type="button"
+              onclick="clearMenuFilters()"
+              class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:border-[#10B981] shrink-0"
+              data-i18n="clearBtn"
+            >
+              مسح
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Menu Categories">
+          <button
+            type="button"
+            data-cat="all"
+            onclick="selectCategory('all')"
+            class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F172A] text-white dark:bg-[#10B981] dark:text-slate-950 transition-colors"
+            data-i18n="catAll"
+          >
+            الكل
+          </button>
+          <button
+            type="button"
+            data-cat="grills"
+            onclick="selectCategory('grills')"
+            class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#10B981] border border-transparent transition-colors"
+            data-i18n="catGrills"
+          >
+            مشويات
+          </button>
+          <button
+            type="button"
+            data-cat="wraps"
+            onclick="selectCategory('wraps')"
+            class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#10B981] border border-transparent transition-colors"
+            data-i18n="catWraps"
+          >
+            لفائف وصحون
+          </button>
+          <button
+            type="button"
+            data-cat="mezze"
+            onclick="selectCategory('mezze')"
+            class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#10B981] border border-transparent transition-colors"
+            data-i18n="catMezze"
+          >
+            مقبلات وسلطات
+          </button>
+          <button
+            type="button"
+            data-cat="desserts"
+            onclick="selectCategory('desserts')"
+            class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#10B981] border border-transparent transition-colors"
+            data-i18n="catDesserts"
+          >
+            حلويات
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Item Menu Cards Grid -->
+      <div id="menuCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. ABOUT & FAQ SECTION ==================== -->
+  <section id="about-faq" class="py-14 sm:py-20 bg-[#F8FAFC] dark:bg-[#0B1120] border-t border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- About Shishkab Card -->
+        <div class="lg:col-span-5 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 sm:p-8 space-y-4 shadow-sm">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#059669] dark:text-[#10B981]" data-i18n="aboutLabel">نبذة عن شيشكاب</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white" data-i18n="aboutHeading">نكهة السيخ والشواء في الملقا</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="aboutBody1">
+            انطلق شيشكاب ليقدم تجربة عملية وممتعة لعشاق المشويات في حي الملقا بالرياض، حيث نركز على التتبيلات المتزنة، والشواء المباشر، وتقديم أطباق جانبية وحلويات تكمل الجلسة.
+          </p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="aboutBody2">
+            نعمل يومياً من ١:٠٠ ظهراً وحتى ٣:٠٠ صباحاً مع إمكانية تجهيز الطلبات بسرعة وإرسالها مباشرة عبر واتساب.
+          </p>
+        </div>
+
+        <!-- Collapsible FAQ List -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="mb-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#059669] dark:text-[#10B981]" data-i18n="faqLabel">الأسئلة الشائعة</span>
+            <h3 class="text-2xl font-extrabold text-[#0F172A] dark:text-white mt-1" data-i18n="faqHeading">إجابات سريعة قبل الطلب</h3>
+          </div>
+
+          <!-- FAQ 1 -->
+          <div class="faq-item is-open rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] overflow-hidden">
+            <button type="button" onclick="toggleFaqItem(this)" class="w-full px-5 py-4 text-start flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] dark:text-white focus:outline-none">
+              <span data-i18n="faqQ1">كيف أطلب عبر واتساب من سلة المشتريات؟</span>
+              <svg class="w-5 h-5 text-[#10B981] shrink-0 transition-transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="faqA1">
+                أضف الأصناف إلى السلة، حدّد الكميات، اكتب اسمك أو ملاحظاتك إن رغبت، ثم اضغط زر الإرسال عبر واتساب لفتح رسالة جاهزة إلى رقم المطعم +966510398004.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] overflow-hidden">
+            <button type="button" onclick="toggleFaqItem(this)" class="w-full px-5 py-4 text-start flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] dark:text-white focus:outline-none">
+              <span data-i18n="faqQ2">ما أسلوب الشواء وتحضير الأطباق في شيشكاب؟</span>
+              <svg class="w-5 h-5 text-[#10B981] shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="faqA2">
+                نعتمد الشواء المباشر على الحرارة مع تتبيلات متوازنة للأسياخ والشاورما، وتحضير الحمص والفتوش والكنافة بشكل طازج.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] overflow-hidden">
+            <button type="button" onclick="toggleFaqItem(this)" class="w-full px-5 py-4 text-start flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] dark:text-white focus:outline-none">
+              <span data-i18n="faqQ3">هل تناسب الصحون الأفراد والمجموعات، وما ساعات العمل؟</span>
+              <svg class="w-5 h-5 text-[#10B981] shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="faqA3">
+                نعم، تتوفر خيارات للصحون الفردية والمشكلة للمجموعات، ونعمل يومياً في الملقا بالرياض من ١:٠٠ ظهراً حتى ٣:٠٠ صباحاً.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] overflow-hidden">
+            <button type="button" onclick="toggleFaqItem(this)" class="w-full px-5 py-4 text-start flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] dark:text-white focus:outline-none">
+              <span data-i18n="faqQ4">هل تتوفر الخدمة والواجهة باللغتين العربية والإنجليزية؟</span>
+              <svg class="w-5 h-5 text-[#10B981] shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="faqA4">
+                نعم، يمكنك التبديل فوراً بين العربية والإنجليزية من الشريط العلوي، كما نرحب باستفساراتكم وطلباتكم باللغتين.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ORDER / CONTACT FORM SECTION ==================== -->
+  <section id="order-form" class="py-14 sm:py-20 bg-white dark:bg-[#0F172A]/60 border-t border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0B1120] p-6 sm:p-10 shadow-sm">
+        <div class="space-y-1.5 mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#059669] dark:text-[#10B981]" data-i18n="formEyebrow">نموذج طلب أو استفسار</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white" data-i18n="formTitle">أرسل تفاصيل طلبك أو تواصلك</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n="formSubtitle">تحقق من بياناتك فوراً أو أرسلها مباشرة إلى واتساب المطعم.</p>
+        </div>
+
+        <!-- Confirmation / Error Box -->
+        <div id="formFeedback" class="hidden mb-6 p-4 rounded-2xl border text-sm font-bold" role="status" aria-live="polite"></div>
+
+        <form id="inquiryForm" onsubmit="submitOrderForm(event)" novalidate class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reqName" class="block text-xs sm:text-sm font-bold text-[#0F172A] dark:text-slate-200 mb-1.5" data-i18n="lblName">الاسم *</label>
+              <input
+                id="reqName"
+                type="text"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] text-sm text-[#0F172A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                data-i18n-placeholder="phName"
+                placeholder="مثال: سارة القحطاني"
+              />
+            </div>
+
+            <div>
+              <label for="reqPhone" class="block text-xs sm:text-sm font-bold text-[#0F172A] dark:text-slate-200 mb-1.5" data-i18n="lblPhone">رقم الجوال *</label>
+              <input
+                id="reqPhone"
+                type="tel"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] text-sm text-[#0F172A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                data-i18n-placeholder="phPhone"
+                placeholder="05XXXXXXXX"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="reqType" class="block text-xs sm:text-sm font-bold text-[#0F172A] dark:text-slate-200 mb-1.5" data-i18n="lblOrderType">نوع الطلب</label>
+            <select
+              id="reqType"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] text-sm text-[#0F172A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+            >
+              <option value="pickup" data-i18n="optPickup">استلام من الفرع (الملقا)</option>
+              <option value="delivery" data-i18n="optDelivery">توصيل / تنسيق عبر واتساب</option>
+              <option value="inquiry" data-i18n="optInquiry">استفسار أو طلب خاص</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="reqNotes" class="block text-xs sm:text-sm font-bold text-[#0F172A] dark:text-slate-200 mb-1.5" data-i18n="lblNotes">الملاحظات أو تفاصيل الطلب *</label>
+            <textarea
+              id="reqNotes"
+              rows="3"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] text-sm text-[#0F172A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+              data-i18n-placeholder="phNotes"
+              placeholder="اكتب ملاحظاتك أو الأصناف المطلوبة..."
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="submit"
+              class="px-6 py-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-[#10B981] dark:hover:bg-[#059669] text-white dark:text-slate-950 dark:hover:text-white font-extrabold text-sm transition-colors"
+              data-i18n="btnConfirmForm"
+            >
+              تأكيد النموذج
+            </button>
+
+            <button
+              type="button"
+              onclick="submitFormToWhatsApp()"
+              class="px-5 py-3 rounded-xl bg-[#10B981] hover:bg-[#059669] text-slate-950 hover:text-white font-extrabold text-sm transition-colors"
+              data-i18n="btnSendWhatsAppForm"
+            >
+              إرسال مباشرة إلى واتساب
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer id="footer" class="bg-[#0F172A] text-slate-200 border-t border-slate-800 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+
+        <!-- Column 1: Links -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#10B981]" data-i18n="footerLinksTitle">روابط سريعة</h3>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><a href="#hero" class="hover:text-[#10B981] transition-colors" data-i18n="navHome">الرئيسية</a></li>
+            <li><a href="#menu" class="hover:text-[#10B981] transition-colors" data-i18n="navMenu">المنيو</a></li>
+            <li><a href="#about-faq" class="hover:text-[#10B981] transition-colors" data-i18n="navAboutFaq">نبذة والأسئلة</a></li>
+            <li><a href="#order-form" class="hover:text-[#10B981] transition-colors" data-i18n="navOrder">طلب واستفسار</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Location & Hours -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#10B981]" data-i18n="footerLocTitle">الموقع وساعات العمل</h3>
+          <p class="text-sm text-slate-300" data-i18n="footerAddr">حي الملقا، الرياض، المملكة العربية السعودية</p>
+          <p class="text-sm text-slate-300" data-i18n="footerHours">يومياً: ١:٠٠ ظهراً – ٣:٠٠ صباحاً</p>
+          <a
+            href="https://maps.app.goo.gl/7fMijTtAfs541qsg8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block text-xs font-extrabold text-[#10B981] hover:underline pt-1"
+            data-i18n="footerMapUrl"
+          >
+            عرض الموقع على خرائط قوقل ↗
+          </a>
+        </div>
+
+        <!-- Column 3: Direct WhatsApp -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#10B981]" data-i18n="footerContactTitle">التواصل والطلبات</h3>
+          <p class="text-sm text-slate-300" dir="ltr">+966 51 039 8004</p>
+          <button
+            type="button"
+            onclick="openDirectWhatsApp()"
+            class="w-full py-3 px-4 rounded-xl bg-[#10B981] hover:bg-[#059669] text-slate-950 hover:text-white font-extrabold text-sm transition-colors"
+            data-i18n="whatsappBtn"
+          >
+            تواصل عبر واتساب
+          </button>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p data-i18n="footerCopy">© شيشكاب (Shishkab) — الملقا، الرياض.</p>
+        <p data-i18n="footerCurrency">الأسعار بالريال السعودي (ر.س).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div id="cartOverlay" onclick="closeCartDrawer()" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs"></div>
+
+  <aside
+    id="cartPanel"
+    class="fixed top-0 bottom-0 end-0 z-50 w-full max-w-md bg-white dark:bg-[#0F172A] border-s border-slate-200 dark:border-slate-800 shadow-2xl translate-x-full rtl:-translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="سلة المشتريات"
+    aria-hidden="true"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <h2 class="text-lg font-extrabold text-[#0F172A] dark:text-white" data-i18n="cartTitle">سلة المشتريات</h2>
+        <span id="drawerCountBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-[#10B981]/15 text-[#059669] dark:text-[#10B981]">0</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="clearCart()"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors"
+          data-i18n="clearCartBtn"
+        >
+          إفراغ السلة
+        </button>
+        <button
+          type="button"
+          onclick="closeCartDrawer()"
+          class="p-2 rounded-xl text-slate-500 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
+          aria-label="إغلاق السلة"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Cart Items -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+    <!-- Drawer Footer: Customer Info, Subtotal & WhatsApp Checkout -->
+    <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0B1120] space-y-3">
+      <div>
+        <label for="cartNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="cartNameLbl">الاسم (اختياري)</label>
+        <input
+          id="cartNameInput"
+          type="text"
+          class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] text-xs sm:text-sm text-[#0F172A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+          data-i18n-placeholder="cartNamePh"
+          placeholder="اسمك للطلب..."
+        />
+      </div>
+
+      <div>
+        <label for="cartNotesInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="cartNotesLbl">ملاحظات للطلب</label>
+        <input
+          id="cartNotesInput"
+          type="text"
+          class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] text-xs sm:text-sm text-[#0F172A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+          data-i18n-placeholder="cartNotesPh"
+          placeholder="مثال: ثوم إضافي، بدون بصل..."
+        />
+      </div>
+
+      <div class="flex items-center justify-between text-base font-extrabold text-[#0F172A] dark:text-white pt-1">
+        <span data-i18n="subtotalLbl">المجموع الفرعي</span>
+        <span id="cartSubtotalVal" class="text-[#059669] dark:text-[#10B981]">0.00 ر.س</span>
+      </div>
+
+      <div id="cartAlertBox" class="hidden text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/15 border border-amber-500/30 rounded-xl p-2.5"></div>
+
+      <button
+        type="button"
+        onclick="checkoutCartToWhatsApp()"
+        class="w-full py-3.5 px-4 rounded-xl bg-[#10B981] hover:bg-[#059669] text-slate-950 hover:text-white font-extrabold text-sm sm:text-base shadow-md transition-colors flex items-center justify-center gap-2"
+      >
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        <span data-i18n="whatsappCheckout">إرسال الطلب عبر واتساب</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '966510398004';
+
+    // Real photographic food images + resilient fallback SVG per dish
+    function makeFallbackPhoto(label) {
+      const safe = String(label).replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"><rect width="800" height="600" fill="#0F172A"/><circle cx="400" cy="270" r="120" fill="#10B981" fill-opacity="0.16"/><text x="400" y="280" text-anchor="middle" fill="#10B981" font-family="Cairo, Inter, sans-serif" font-size="28" font-weight="800">شيشكاب | Shishkab</text><text x="400" y="325" text-anchor="middle" fill="#E2E8F0" font-family="Cairo, Inter, sans-serif" font-size="22" font-weight="700">${safe}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function handleImageError(imgEl, itemId) {
+      const found = MENU_ITEMS.find((m) => m.id === itemId);
+      const label = found ? (found[state.lang]?.name || found.ar.name) : 'Shishkab';
+      imgEl.onerror = null;
+      imgEl.src = makeFallbackPhoto(label);
+    }
+
+    const MENU_ITEMS = [
+      {
+        id: 'shish-kebab',
+        category: 'grills',
+        price: 46,
+        photo: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=900&q=80',
+        ar: {
+          name: 'شيش كباب مشوي',
+          desc: 'أسياخ شيش كباب مشوية على اللهب بتتبيلة متوازنة مع خضار مشوية وأعشاب طازجة.'
+        },
+        en: {
+          name: 'Grilled Shish Kebab Skewers',
+          desc: 'Flame-grilled shish kebab skewers with balanced spices, charred vegetables, and fresh herbs.'
+        }
+      },
+      {
+        id: 'mixed-grill',
+        category: 'grills',
+        price: 75,
+        photo: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
+        ar: {
+          name: 'مشويات مشكلة',
+          desc: 'تشكيلة مشويات متكاملة من الأسياخ والكباب والقطع المشوية مع ليمون وأعشاب.'
+        },
+        en: {
+          name: 'Mixed Grill Platter',
+          desc: 'Generous mixed grill platter of skewers, kebab, and grilled cuts with lemon and herbs.'
+        }
+      },
+      {
+        id: 'chicken-shawarma',
+        category: 'wraps',
+        price: 29,
+        photo: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=80',
+        ar: {
+          name: 'صحن شاورما دجاج',
+          desc: 'شرائح شاورما دجاج متبلة ومحمّصة تقدم كصحن أو لفائف مع صوص كريمي ومخللات.'
+        },
+        en: {
+          name: 'Charcoal Chicken Shawarma Plate',
+          desc: 'Seasoned roasted chicken shawarma served platter or wrap style with garlic sauce and pickles.'
+        }
+      },
+      {
+        id: 'creamy-hummus',
+        category: 'mezze',
+        price: 18,
+        photo: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=80',
+        ar: {
+          name: 'حمص بالطحينة وزيت الزيتون',
+          desc: 'حمص ناعم بالطحينة يعلوه زيت زيتون بكر وحبات حمص ولمسة توابل خفيفة.'
+        },
+        en: {
+          name: 'Creamy Hummus with Olive Oil',
+          desc: 'Velvety tahini hummus topped with extra-virgin olive oil, whole chickpeas, and light spice.'
+        }
+      },
+      {
+        id: 'pomegranate-fattoush',
+        category: 'mezze',
+        price: 22,
+        photo: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
+        ar: {
+          name: 'فتوش طازج بالرمان',
+          desc: 'خضار ورقية وطماطم وخيار طازج مع خبز محمّص وحبات رمان منعشة.'
+        },
+        en: {
+          name: 'Fresh Pomegranate Fattoush',
+          desc: 'Crisp greens, tomato, and cucumber tossed with toasted bread and juicy pomegranate seeds.'
+        }
+      },
+      {
+        id: 'cheese-kunafa',
+        category: 'desserts',
+        price: 24,
+        photo: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=900&q=80',
+        ar: {
+          name: 'كنافة بالجبن والقطر',
+          desc: 'كنافة ذهبية مقرمشة بحشوة جبن وقطر مع رشة فستق أخضر مطحون.'
+        },
+        en: {
+          name: 'Kunafa with Cheese & Syrup',
+          desc: 'Crispy golden kunafa filled with melted cheese, sweet syrup, and crushed pistachios.'
+        }
+      }
+    ];
+
+    const I18N = {
+      ar: {
+        pageTitle: 'شيشكاب | Shishkab — مشويات وسيخ في الملقا، الرياض',
+        brandName: 'شيشكاب',
+        brandLocation: 'الملقا • الرياض',
+        navHome: 'الرئيسية',
+        navMenu: 'المنيو',
+        navAboutFaq: 'نبذة والأسئلة',
+        navOrder: 'طلب واستفسار',
+        navFooter: 'الموقع والتواصل',
+        navCta: 'اطلب الآن',
+        themeToDark: 'أسود',
+        themeToLight: 'أبيض',
+        whatsappBtn: 'تواصل عبر واتساب',
+        heroBadge: '★ 4.1 / 5 • شيشكاب — حي الملقا، الرياض',
+        heroTitle1: 'أسياخ ومشويات متقنة',
+        heroTitle2: 'وأطباق طازجة في قلب الملقا',
+        heroSubtitle: 'نُحضّر في شيشكاب مشويات السيخ والصحون المشكلة والشاورما والمقبلات والحلويات الطازجة يومياً من ١:٠٠ ظهراً حتى ٣:٠٠ صباحاً لتناسب جلسات الرياض وطلعاتها.',
+        heroBrowseBtn: 'تصفح المنيو',
+        heroSpotlightLabel: 'طبق مميز',
+        heroSpotlightTitle: 'مشويات مشكلة',
+        currency: 'ر.س',
+        addToCart: 'أضف للسلة',
+        menuEyebrow: 'قائمة شيشكاب',
+        menuTitle: 'أطباقنا الطازجة',
+        searchPlaceholder: 'ابحث عن صنف...',
+        clearBtn: 'مسح',
+        catAll: 'الكل',
+        catGrills: 'مشويات',
+        catWraps: 'لفائف وصحون',
+        catMezze: 'مقبلات وسلطات',
+        catDesserts: 'حلويات',
+        noMatches: 'لا توجد أصناف مطابقة للبحث أو الفئة المختارة.',
+        aboutLabel: 'نبذة عن شيشكاب',
+        aboutHeading: 'نكهة السيخ والشواء في الملقا',
+        aboutBody1: 'انطلق شيشكاب ليقدم تجربة عملية وممتعة لعشاق المشويات في حي الملقا بالرياض، حيث نركز على التتبيلات المتزنة، والشواء المباشر، وتقديم أطباق جانبية وحلويات تكمل الجلسة.',
+        aboutBody2: 'نعمل يومياً من ١:٠٠ ظهراً وحتى ٣:٠٠ صباحاً مع إمكانية تجهيز الطلبات بسرعة وإرسالها مباشرة عبر واتساب.',
+        faqLabel: 'الأسئلة الشائعة',
+        faqHeading: 'إجابات سريعة قبل الطلب',
+        faqQ1: 'كيف أطلب عبر واتساب من سلة المشتريات؟',
+        faqA1: 'أضف الأصناف إلى السلة، حدّد الكميات، اكتب اسمك أو ملاحظاتك إن رغبت، ثم اضغط زر الإرسال عبر واتساب لفتح رسالة جاهزة إلى رقم المطعم +966510398004.',
+        faqQ2: 'ما أسلوب الشواء وتحضير الأطباق في شيشكاب؟',
+        faqA2: 'نعتمد الشواء المباشر على الحرارة مع تتبيلات متوازنة للأسياخ والشاورما، وتحضير الحمص والفتوش والكنافة بشكل طازج.',
+        faqQ3: 'هل تناسب الصحون الأفراد والمجموعات، وما ساعات العمل؟',
+        faqA3: 'نعم، تتوفر خيارات للصحون الفردية والمشكلة للمجموعات، ونعمل يومياً في الملقا بالرياض من ١:٠٠ ظهراً حتى ٣:٠٠ صباحاً.',
+        faqQ4: 'هل تتوفر الخدمة والواجهة باللغتين العربية والإنجليزية؟',
+        faqA4: 'نعم، يمكنك التبديل فوراً بين العربية والإنجليزية من الشريط العلوي، كما نرحب باستفساراتكم وطلباتكم باللغتين.',
+        formEyebrow: 'نموذج طلب أو استفسار',
+        formTitle: 'أرسل تفاصيل طلبك أو تواصلك',
+        formSubtitle: 'تحقق من بياناتك فوراً أو أرسلها مباشرة إلى واتساب المطعم.',
+        lblName: 'الاسم *',
+        phName: 'مثال: سارة القحطاني',
+        lblPhone: 'رقم الجوال *',
+        phPhone: '05XXXXXXXX',
+        lblOrderType: 'نوع الطلب',
+        optPickup: 'استلام من الفرع (الملقا)',
+        optDelivery: 'توصيل / تنسيق عبر واتساب',
+        optInquiry: 'استفسار أو طلب خاص',
+        lblNotes: 'الملاحظات أو تفاصيل الطلب *',
+        phNotes: 'اكتب ملاحظاتك أو الأصناف المطلوبة...',
+        btnConfirmForm: 'تأكيد النموذج',
+        btnSendWhatsAppForm: 'إرسال مباشرة إلى واتساب',
+        errName: 'يرجى إدخال الاسم.',
+        errPhone: 'يرجى إدخال رقم جوال صحيح (٨ إلى ١٥ رقماً).',
+        errNotes: 'يرجى كتابة الملاحظات أو تفاصيل الطلب.',
+        formConfirmed: 'تم التحقق من نموذجك بنجاح! يمكنك الآن الضغط على «إرسال مباشرة إلى واتساب».',
+        footerLinksTitle: 'روابط سريعة',
+        footerLocTitle: 'الموقع وساعات العمل',
+        footerAddr: 'حي الملقا، الرياض، المملكة العربية السعودية',
+        footerHours: 'يومياً: ١:٠٠ ظهراً – ٣:٠٠ صباحاً',
+        footerMapUrl: 'عرض الموقع على خرائط قوقل ↗',
+        footerContactTitle: 'التواصل والطلبات',
+        footerCopy: '© شيشكاب (Shishkab) — الملقا، الرياض.',
+        footerCurrency: 'الأسعار بالريال السعودي (ر.س).',
+        cartTitle: 'سلة المشتريات',
+        clearCartBtn: 'إفراغ السلة',
+        cartEmpty: 'السلة فارغة حالياً. أضف أطباقاً من المنيو للبدء.',
+        cartNameLbl: 'الاسم (اختياري)',
+        cartNamePh: 'اسمك للطلب...',
+        cartNotesLbl: 'ملاحظات للطلب',
+        cartNotesPh: 'مثال: ثوم إضافي، بدون بصل...',
+        subtotalLbl: 'المجموع الفرعي',
+        whatsappCheckout: 'إرسال الطلب عبر واتساب',
+        cartEmptyAlert: 'أضف صنفاً واحداً على الأقل في السلة قبل الإرسال عبر واتساب.',
+        removeLbl: 'حذف'
+      },
+      en: {
+        pageTitle: 'Shishkab | شيشكاب — Grilled Skewers in Al Malqa, Riyadh',
+        brandName: 'Shishkab',
+        brandLocation: 'Al Malqa • Riyadh',
+        navHome: 'Home',
+        navMenu: 'Menu',
+        navAboutFaq: 'About & FAQ',
+        navOrder: 'Order & Inquiry',
+        navFooter: 'Location & Contact',
+        navCta: 'Order Now',
+        themeToDark: 'Dark',
+        themeToLight: 'Light',
+        whatsappBtn: 'Chat on WhatsApp',
+        heroBadge: '★ 4.1 / 5 • Shishkab — Al Malqa, Riyadh',
+        heroTitle1: 'Flame-Grilled Skewers',
+        heroTitle2: '& Fresh Dishes in Al Malqa',
+        heroSubtitle: 'At Shishkab, we prepare grilled skewers, mixed platters, shawarma, mezze, and desserts daily from 1:00 PM to 3:00 AM for Riyadh gatherings and late nights.',
+        heroBrowseBtn: 'Browse Menu',
+        heroSpotlightLabel: 'Featured Dish',
+        heroSpotlightTitle: 'Mixed Grill Platter',
+        currency: 'SAR',
+        addToCart: 'Add to Cart',
+        menuEyebrow: 'Shishkab Menu',
+        menuTitle: 'Our Fresh Dishes',
+        searchPlaceholder: 'Search a dish...',
+        clearBtn: 'Clear',
+        catAll: 'All',
+        catGrills: 'Grills',
+        catWraps: 'Wraps & Platters',
+        catMezze: 'Mezze & Salads',
+        catDesserts: 'Desserts',
+        noMatches: 'No dishes match your search or selected category.',
+        aboutLabel: 'About Shishkab',
+        aboutHeading: 'Skewers & Grill Craft in Al Malqa',
+        aboutBody1: 'Shishkab serves Riyadh grill lovers in Al Malqa with balanced marinades, direct flame grilling, and fresh sides and desserts that complete any table.',
+        aboutBody2: 'We are open daily from 1:00 PM to 3:00 AM with quick preparation and direct WhatsApp ordering.',
+        faqLabel: 'FAQ',
+        faqHeading: 'Quick Answers Before You Order',
+        faqQ1: 'How do I order on WhatsApp from the shopping cart?',
+        faqA1: 'Add dishes to your cart, adjust quantities, enter your name or notes if desired, and click Send Order via WhatsApp to open a ready message to +966510398004.',
+        faqQ2: 'What is your grilling and preparation style at Shishkab?',
+        faqA2: 'We grill skewers and shawarma with balanced marinades over direct heat, and prepare hummus, fattoush, and kunafa fresh.',
+        faqQ3: 'Are portions suited for individuals and groups, and what are your hours?',
+        faqA3: 'Yes, we offer individual dishes and platters for groups, open daily in Al Malqa, Riyadh from 1:00 PM to 3:00 AM.',
+        faqQ4: 'Are the menu and ordering available in Arabic and English?',
+        faqA4: 'Yes, you can toggle Arabic and English anytime in the top bar, and our team welcomes orders and inquiries in both languages.',
+        formEyebrow: 'Order / Inquiry Form',
+        formTitle: 'Send Your Order Details or Inquiry',
+        formSubtitle: 'Validate your details immediately or send them straight to the restaurant on WhatsApp.',
+        lblName: 'Name *',
+        phName: 'e.g., Sara Al-Qahtani',
+        lblPhone: 'Mobile Number *',
+        phPhone: '05XXXXXXXX',
+        lblOrderType: 'Order Type',
+        optPickup: 'Branch Pickup (Al Malqa)',
+        optDelivery: 'Delivery / WhatsApp Coordination',
+        optInquiry: 'Inquiry or Special Request',
+        lblNotes: 'Notes or Order Details *',
+        phNotes: 'Write your notes or requested items...',
+        btnConfirmForm: 'Validate Form',
+        btnSendWhatsAppForm: 'Send Directly to WhatsApp',
+        errName: 'Please enter your name.',
+        errPhone: 'Please enter a valid mobile number (8 to 15 digits).',
+        errNotes: 'Please enter notes or order details.',
+        formConfirmed: 'Your form details are verified! You can now click “Send Directly to WhatsApp”.',
+        footerLinksTitle: 'Quick Links',
+        footerLocTitle: 'Location & Hours',
+        footerAddr: 'Al Malqa, Riyadh, Saudi Arabia',
+        footerHours: 'Daily: 1:00 PM – 3:00 AM',
+        footerMapUrl: 'Open on Google Maps ↗',
+        footerContactTitle: 'Contact & Orders',
+        footerCopy: '© Shishkab (شيشكاب) — Al Malqa, Riyadh.',
+        footerCurrency: 'Prices in Saudi Riyals (SAR).',
+        cartTitle: 'Shopping Cart',
+        clearCartBtn: 'Clear Cart',
+        cartEmpty: 'Your cart is empty. Add dishes from the menu to start.',
+        cartNameLbl: 'Name (Optional)',
+        cartNamePh: 'Your name for the order...',
+        cartNotesLbl: 'Order Notes',
+        cartNotesPh: 'e.g., extra garlic sauce, no onions...',
+        subtotalLbl: 'Subtotal',
+        whatsappCheckout: 'Send Order via WhatsApp',
+        cartEmptyAlert: 'Please add at least one item to your cart before sending via WhatsApp.',
+        removeLbl: 'Remove'
+      }
+    };
+
+    const state = {
+      lang: 'ar',
+      theme: 'light',
+      category: 'all',
+      search: '',
+      cart: [] // { id, qty }
+    };
+
+    // Theme Toggle (White / Black)
+    function setTheme(mode) {
+      state.theme = mode === 'dark' ? 'dark' : 'light';
+      if (state.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      const themeLabel = document.getElementById('themeLabel');
+      if (themeLabel) {
+        themeLabel.textContent = state.theme === 'dark' ? I18N[state.lang].themeToLight : I18N[state.lang].themeToDark;
+      }
+      try {
+        localStorage.setItem('shishkab_theme', state.theme);
+      } catch (_) {}
+    }
+
+    function toggleTheme() {
+      setTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    // Language Toggle (Arabic RTL / English LTR)
+    function setLanguage(lang) {
+      state.lang = lang === 'en' ? 'en' : 'ar';
+      const dict = I18N[state.lang];
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = dict.pageTitle;
+
+      const langLabel = document.getElementById('langLabel');
+      if (langLabel) {
+        langLabel.textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+      }
+
+      const themeLabel = document.getElementById('themeLabel');
+      if (themeLabel) {
+        themeLabel.textContent = state.theme === 'dark' ? dict.themeToLight : dict.themeToDark;
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      const heroImg = document.getElementById('heroFoodImage');
+      const featured = MENU_ITEMS.find((m) => m.id === 'mixed-grill');
+      if (heroImg && featured) {
+        heroImg.alt = (featured[state.lang] || featured.ar).name;
+      }
+
+      try {
+        localStorage.setItem('shishkab_lang', state.lang);
+      } catch (_) {}
+
+      renderMenuCards();
+      renderCartDrawer();
+    }
+
+    function toggleLanguage() {
+      setLanguage(state.lang === 'ar' ? 'en' : 'ar');
+    }
+
+    // Mobile Nav
+    function toggleMobileNav() {
+      const panel = document.getElementById('mobileNavPanel');
+      const btn = document.getElementById('mobileNavBtn');
+      const openSvg = document.getElementById('mobileNavOpen');
+      const closeSvg = document.getElementById('mobileNavClose');
+      if (!panel || !btn) return;
+      const open = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (openSvg) openSvg.classList.toggle('hidden', open);
+      if (closeSvg) closeSvg.classList.toggle('hidden', !open);
+    }
+
+    function closeMobileNav() {
+      const panel = document.getElementById('mobileNavPanel');
+      const btn = document.getElementById('mobileNavBtn');
+      const openSvg = document.getElementById('mobileNavOpen');
+      const closeSvg = document.getElementById('mobileNavClose');
+      if (panel) panel.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (openSvg) openSvg.classList.remove('hidden');
+      if (closeSvg) closeSvg.classList.add('hidden');
+    }
+
+    // Menu Filtering & Search
+    function selectCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.className = active
+          ? 'cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F172A] text-white dark:bg-[#10B981] dark:text-slate-950 transition-colors'
+          : 'cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-[#10B981] border border-transparent transition-colors';
+      });
+      renderMenuCards();
+    }
+
+    function handleSearchChange(val) {
+      state.search = String(val || '').trim().toLowerCase();
+      renderMenuCards();
+    }
+
+    function clearMenuFilters() {
+      state.search = '';
+      const input = document.getElementById('menuSearchInput');
+      if (input) input.value = '';
+      selectCategory('all');
+    }
+
+    function renderMenuCards() {
+      const grid = document.getElementById('menuCardsGrid');
+      if (!grid) return;
+      const dict = I18N[state.lang];
+
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchCat = state.category === 'all' || item.category === state.category;
+        if (!matchCat) return false;
+        if (!state.search) return true;
+        const arText = `${item.ar.name} ${item.ar.desc}`.toLowerCase();
+        const enText = `${item.en.name} ${item.en.desc}`.toLowerCase();
+        return arText.includes(state.search) || enText.includes(state.search);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm font-bold text-slate-500 dark:text-slate-400">${dict.noMatches}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const copy = item[state.lang] || item.ar;
+        const inCart = state.cart.find((c) => c.id === item.id);
+        const qtyBadge = inCart
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-[#10B981]/15 text-[#059669] dark:text-[#10B981]">×${inCart.qty}</span>`
+          : '';
+        const safeAlt = copy.name.replace(/"/g, '&quot;');
+
+        return `
+          <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0B1120] shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                <img
+                  src="${item.photo}"
+                  alt="${safeAlt}"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  onerror="handleImageError(this, '${item.id}')"
+                />
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-lg font-extrabold text-[#0F172A] dark:text-white leading-snug">${copy.name}</h3>
+                  ${qtyBadge}
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${copy.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-white">
+                ${item.price.toFixed(2)} <span class="text-xs font-bold text-[#059669] dark:text-[#10B981]">${dict.currency}</span>
+              </div>
+              <button
+                type="button"
+                onclick="addItemToCart('${item.id}')"
+                class="px-4 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-slate-950 hover:text-white font-extrabold text-xs sm:text-sm transition-colors flex items-center gap-1"
+              >
+                <span>+</span>
+                <span>${dict.addToCart}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Shopping Cart Logic
+    function addItemToCart(itemId) {
+      const exists = MENU_ITEMS.some((m) => m.id === itemId);
+      if (!exists) return;
+
+      const entry = state.cart.find((c) => c.id === itemId);
+      if (entry) {
+        entry.qty += 1;
+      } else {
+        state.cart.push({ id: itemId, qty: 1 });
+      }
+
+      const alertBox = document.getElementById('cartAlertBox');
+      if (alertBox) alertBox.classList.add('hidden');
+
+      renderMenuCards();
+      renderCartDrawer();
+      openCartDrawer();
+    }
+
+    function updateItemQty(itemId, delta) {
+      const idx = state.cart.findIndex((c) => c.id === itemId);
+      if (idx === -1) return;
+      const next = state.cart[idx].qty + delta;
+      if (next <= 0) {
+        state.cart.splice(idx, 1);
+      } else {
+        state.cart[idx].qty = next;
+      }
+      renderMenuCards();
+      renderCartDrawer();
+    }
+
+    function removeItemFromCart(itemId) {
+      state.cart = state.cart.filter((c) => c.id !== itemId);
+      renderMenuCards();
+      renderCartDrawer();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      renderMenuCards();
+      renderCartDrawer();
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.id);
+        return sum + (item ? item.price * entry.qty : 0);
+      }, 0);
+    }
+
+    function renderCartDrawer() {
+      const dict = I18N[state.lang];
+      const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+
+      const navBadge = document.getElementById('navCartBadge');
+      const drawerBadge = document.getElementById('drawerCountBadge');
+      if (navBadge) navBadge.textContent = String(totalQty);
+      if (drawerBadge) drawerBadge.textContent = String(totalQty);
+
+      const subtotalEl = document.getElementById('cartSubtotalVal');
+      if (subtotalEl) {
+        subtotalEl.textContent = `${getCartSubtotal().toFixed(2)} ${dict.currency}`;
+      }
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!container) return;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="h-44 flex items-center justify-center text-center px-4 text-sm text-slate-500 dark:text-slate-400">${dict.cartEmpty}</div>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.id);
+        if (!item) return '';
+        const copy = item[state.lang] || item.ar;
+        const linePrice = (item.price * entry.qty).toFixed(2);
+        const safeAlt = copy.name.replace(/"/g, '&quot;');
+
+        return `
+          <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0B1120] flex items-center gap-3">
+            <img
+              src="${item.photo}"
+              alt="${safeAlt}"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-900"
+              onerror="handleImageError(this, '${item.id}')"
+            />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-sm font-extrabold text-[#0F172A] dark:text-white truncate">${copy.name}</h4>
+              <p class="text-xs font-bold text-[#059669] dark:text-[#10B981] mt-0.5">${linePrice} ${dict.currency}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" onclick="updateItemQty('${item.id}', -1)" class="w-7 h-7 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] font-bold text-sm flex items-center justify-center" aria-label="Decrease quantity">-</button>
+                <span class="text-xs font-extrabold min-w-[20px] text-center">${entry.qty}</span>
+                <button type="button" onclick="updateItemQty('${item.id}', 1)" class="w-7 h-7 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] font-bold text-sm flex items-center justify-center" aria-label="Increase quantity">+</button>
+                <button type="button" onclick="removeItemFromCart('${item.id}')" class="ms-auto text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">${dict.removeLbl}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCartDrawer() {
+      const overlay = document.getElementById('cartOverlay');
+      const panel = document.getElementById('cartPanel');
+      if (overlay) overlay.classList.remove('hidden');
+      if (panel) {
+        panel.classList.remove('translate-x-full', 'rtl:-translate-x-full');
+        panel.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById('cartOverlay');
+      const panel = document.getElementById('cartPanel');
+      if (overlay) overlay.classList.add('hidden');
+      if (panel) {
+        panel.classList.add('translate-x-full', 'rtl:-translate-x-full');
+        panel.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    // WhatsApp Helpers
+    function launchWhatsApp(text) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openDirectWhatsApp() {
+      const msg = state.lang === 'ar'
+        ? 'مرحباً مطعم شيشكاب (الملقا، الرياض)، أود التواصل معكم.'
+        : 'Hello Shishkab (Al Malqa, Riyadh), I would like to get in touch.';
+      launchWhatsApp(msg);
+    }
+
+    function checkoutCartToWhatsApp() {
+      const dict = I18N[state.lang];
+      const alertBox = document.getElementById('cartAlertBox');
+
+      if (state.cart.length === 0) {
+        if (alertBox) {
+          alertBox.textContent = dict.cartEmptyAlert;
+          alertBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (alertBox) alertBox.classList.add('hidden');
+
+      const customerName = (document.getElementById('cartNameInput')?.value || '').trim();
+      const notes = (document.getElementById('cartNotesInput')?.value || '').trim();
+      const subtotal = getCartSubtotal().toFixed(2);
+
+      const lines = state.cart.map((entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.id);
+        if (!item) return '';
+        const name = (item[state.lang] || item.ar).name;
+        const sum = (item.price * entry.qty).toFixed(2);
+        return state.lang === 'ar'
+          ? `• ${name} × ${entry.qty} (${sum} ر.س)`
+          : `• ${name} x ${entry.qty} (${sum} SAR)`;
+      }).filter(Boolean);
+
+      const message = state.lang === 'ar'
+        ? [
+            'مرحباً مطعم شيشكاب — الملقا، الرياض',
+            customerName ? `الاسم: ${customerName}` : '',
+            'الطلب:',
+            ...lines,
+            `المجموع الفرعي: ${subtotal} ر.س`,
+            notes ? `ملاحظات: ${notes}` : ''
+          ].filter(Boolean).join('\n')
+        : [
+            'Hello Shishkab — Al Malqa, Riyadh',
+            customerName ? `Name: ${customerName}` : '',
+            'Order:',
+            ...lines,
+            `Subtotal: ${subtotal} SAR`,
+            notes ? `Notes: ${notes}` : ''
+          ].filter(Boolean).join('\n');
+
+      launchWhatsApp(message);
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaqItem(btn) {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const open = item.classList.contains('is-open');
+      const arrow = btn.querySelector('svg');
+      item.classList.toggle('is-open', !open);
+      if (arrow) arrow.classList.toggle('rotate-180', !open);
+    }
+
+    // Form Validation & WhatsApp Submission
+    function validateOrderForm() {
+      const dict = I18N[state.lang];
+      const name = (document.getElementById('reqName')?.value || '').trim();
+      const phone = (document.getElementById('reqPhone')?.value || '').trim();
+      const orderType = document.getElementById('reqType')?.value || 'pickup';
+      const notes = (document.getElementById('reqNotes')?.value || '').trim();
+
+      if (name.length < 2) return { valid: false, message: dict.errName };
+      const digits = phone.replace(/[\s()+-]/g, '');
+      if (!/^\d{8,15}$/.test(digits)) return { valid: false, message: dict.errPhone };
+      if (notes.length < 3) return { valid: false, message: dict.errNotes };
+
+      return { valid: true, values: { name, phone, orderType, notes } };
+    }
+
+    function showFormFeedback(msg, isError) {
+      const box = document.getElementById('formFeedback');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.className = isError
+        ? 'mb-6 p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300 text-sm font-bold'
+        : 'mb-6 p-4 rounded-2xl border border-[#10B981]/40 bg-[#10B981]/10 text-[#059669] dark:text-[#10B981] text-sm font-bold';
+    }
+
+    function submitOrderForm(e) {
+      e.preventDefault();
+      const res = validateOrderForm();
+      if (!res.valid) {
+        showFormFeedback(res.message, true);
+        return;
+      }
+      showFormFeedback(I18N[state.lang].formConfirmed, false);
+    }
+
+    function submitFormToWhatsApp() {
+      const res = validateOrderForm();
+      if (!res.valid) {
+        showFormFeedback(res.message, true);
+        return;
+      }
+      const { name, phone, orderType, notes } = res.values;
+      const text = state.lang === 'ar'
+        ? `مرحباً شيشكاب، طلب/استفسار جديد:\nالاسم: ${name}\nالجوال: ${phone}\nالنوع: ${orderType}\nالتفاصيل: ${notes}`
+        : `Hello Shishkab, new request/inquiry:\nName: ${name}\nMobile: ${phone}\nType: ${orderType}\nDetails: ${notes}`;
+      launchWhatsApp(text);
+    }
+
+    // Initialization
+    function initApp() {
+      try {
+        const savedTheme = localStorage.getItem('shishkab_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') state.theme = savedTheme;
+        const savedLang = localStorage.getItem('shishkab_lang');
+        if (savedLang === 'ar' || savedLang === 'en') state.lang = savedLang;
+      } catch (_) {}
+
+      setTheme(state.theme);
+      setLanguage(state.lang);
+      renderMenuCards();
+      renderCartDrawer();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCartDrawer();
+          closeMobileNav();
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
